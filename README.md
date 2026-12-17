@@ -28,4 +28,4 @@ npm run deploy -- --branch preview
 
 For first-time setup, verify the destination in Cloudflare Email Routing and set it with `npx wrangler secret put CONTACT_TO --config worker/wrangler.jsonc`. Create the Pages project with `npx wrangler pages project create gtfol-site --production-branch main` before the first Pages deploy.
 
-Check the preview homepage, contact form, privacy policy, terms and Apple merchant verification file. Publish the same build with `npm run deploy -- --branch main`. Keep both `gtfol.dev` and `www.gtfol.dev` attached to Pages for the root redirect.
+Check the preview homepage, contact form, privacy policy, terms and Apple merchant verification file. Publish the same build with `npm run deploy -- --branch main`. Keep both hosts attached to Pages. The Cloudflare rule `Redirect gtfol.dev to www` matches only the root hostname and sends a 308 to `https://www.gtfol.dev` with the original path and query string.
