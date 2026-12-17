@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# gtfol.dev
 
-## Getting Started
+Cloudflare Pages serves the Next.js export. The contact form posts to `/api/contact`, which sends plain text through the private `gtfol-contact` Worker.
 
-First, run the development server:
+## Development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Use Node 24. Run `npm ci`, then `npm run dev` for the site. To test the form locally, build with `npm run build` and run these in separate terminals.
+
+```sh
+npx wrangler dev --config worker/wrangler.jsonc --local --var CONTACT_TO:inbox@example.org
+npm run preview
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Submit the form at the Pages URL. Wrangler captures mail locally.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deployment
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Sign in with Wrangler. Set `NEXT_PUBLIC_POSTHOG_KEY` and `NEXT_PUBLIC_POSTHOG_HOST` before building with analytics.
 
-## Learn More
+```sh
+npm ci
+npm run typecheck
+node --test tests/*.test.mjs
+npm run build
+npx wrangler deploy --config worker/wrangler.jsonc
+npm run deploy -- --branch preview
+```
 
-To learn more about Next.js, take a look at the following resources:
+For first-time setup, verify the destination in Cloudflare Email Routing and set it with `npx wrangler secret put CONTACT_TO --config worker/wrangler.jsonc`. Create the Pages project with `npx wrangler pages project create gtfol-site --production-branch main` before the first Pages deploy.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Check the preview homepage, contact form, privacy policy, terms and Apple merchant verification file. Publish the same build with `npm run deploy -- --branch main`. Keep both `gtfol.dev` and `www.gtfol.dev` attached to Pages for the root redirect.

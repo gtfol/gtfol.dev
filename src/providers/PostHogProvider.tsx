@@ -4,8 +4,9 @@ import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
 import { FC, PropsWithChildren } from "react";
 
-if (typeof window !== "undefined") {
-  posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
+const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+if (typeof window !== "undefined" && key) {
+  posthog.init(key, {
     api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
   });
 }

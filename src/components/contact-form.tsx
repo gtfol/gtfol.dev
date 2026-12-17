@@ -1,24 +1,55 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { sendEmail } from "@/actions/sendEmail";
+import { type FormEvent, useState } from "react";
+
+type Status = { success: string } | { error: string };
 
 export default function ContactForm() {
-  const formRef = useRef<HTMLFormElement>(null);
-  const [status, setStatus] = useState<string | null>(null);
+  const [status, setStatus] = useState<Status | null>(null);
+  const [sending, setSending] = useState(false);
 
-  const handleSubmit = async (formData: FormData) => {
-    const result = await sendEmail(formData);
-    if (result.error) {
-      setStatus(result.error);
-    } else if (result.success) {
-      formRef.current?.reset();
-      setStatus(result.success);
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (sending) return;
+    const form = event.currentTarget;
+    setStatus(null);
+    setSending(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const result: Status = await response.json();
+      if ("error" in result) {
+        setStatus(result);
+      } else if (response.ok && result.success) {
+        form.reset();
+        setStatus(result);
+      } else {
+        throw new Error();
+      }
+    } catch {
+      setStatus({
+        error:
+          "could not send your message. please try again or email team@gtfol.dev.",
+      });
+    } finally {
+      setSending(false);
     }
   };
 
   return (
-    <form ref={formRef} action={handleSubmit} className="mb-8 space-y-4">
+    <form
+      method="post"
+      action="/api/contact"
+      onSubmit={handleSubmit}
+      className="mb-8 space-y-4"
+    >
+      <label hidden>
+        leave this field empty
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+      </label>
       <div>
         <label htmlFor="name" className="block mb-2">
           name
@@ -27,6 +58,7 @@ export default function ContactForm() {
           type="text"
           id="name"
           name="name"
+          maxLength={100}
           required
           className="w-full p-2 bg-void-purple focus:bg-void-purple-hover text-white rounded focus:outline-none"
         />
@@ -39,6 +71,7 @@ export default function ContactForm() {
           type="email"
           id="email"
           name="email"
+          maxLength={254}
           required
           className="w-full p-2 bg-void-purple focus:bg-void-purple-hover text-white rounded focus:outline-none"
         />
@@ -51,6 +84,7 @@ export default function ContactForm() {
           type="text"
           id="subject"
           name="subject"
+          maxLength={150}
           required
           className="w-full p-2 bg-void-purple focus:bg-void-purple-hover text-white rounded focus:outline-none"
         />
@@ -62,6 +96,7 @@ export default function ContactForm() {
         <textarea
           id="message"
           name="message"
+          maxLength={5000}
           rows={4}
           required
           className="w-full p-2 bg-void-purple focus:bg-void-purple-hover text-white rounded focus:outline-none"
@@ -69,13 +104,17 @@ export default function ContactForm() {
       </div>
       <button
         type="submit"
+        disabled={sending}
         className="bg-hype-purple hover:bg-hype-purple-hover text-white font-bold py-2 px-4 rounded focus:outline-none focus:ring-2 focus:ring-hype-purple"
       >
-        send message
+        {sending ? "sending…" : "send message"}
       </button>
       {status && (
-        <div className={status.includes("successfully") ? "text-green-500" : "text-red-500"}>
-          {status}
+        <div
+          role="status"
+          className={"success" in status ? "text-green-500" : "text-red-500"}
+        >
+          {"success" in status ? status.success : status.error}
         </div>
       )}
     </form>

@@ -4,7 +4,6 @@ import { CSPostHogProvider } from "../providers/PostHogProvider";
 import { GeistMono } from "geist/font/mono";
 import { Space_Mono, Unbounded } from "next/font/google";
 
-import "./globals.css";
 import clsx from "clsx";
 
 const unbounded = Unbounded({
