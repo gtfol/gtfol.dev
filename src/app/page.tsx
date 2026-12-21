@@ -285,7 +285,7 @@ export default function HomePage() {
                     bgColor="#09090B"
                     orientation="horizontal"
                     description="cognitive and sensory care beyond the clinic"
-                    category="enterprise"
+                    category="consumer"
                     delay={2.9}
                   />
                 </CarouselItem>
