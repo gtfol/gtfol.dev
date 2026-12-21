@@ -279,12 +279,12 @@ export default function HomePage() {
                 </CarouselItem>
                 <CarouselItem className="pr-0 sm:pr-6 basis-1/2 md:basis-1/3 lg:basis-1/4">
                   <PortfolioCard
-                    href="https://www.auribuslabs.com"
-                    title="Auribus Labs"
-                    front="auribuslabs"
+                    href="https://www.neocorehealth.com"
+                    title="Neocore"
+                    front="neocore"
                     bgColor="#09090B"
                     orientation="horizontal"
-                    description="the world's first platform for hearing health"
+                    description="cognitive and sensory care beyond the clinic"
                     category="enterprise"
                     delay={2.9}
                   />
@@ -315,18 +315,6 @@ export default function HomePage() {
                 </CarouselItem>
                 <CarouselItem className="pr-0 sm:pr-6 basis-1/2 md:basis-1/3 lg:basis-1/4">
                   <PortfolioCard
-                    href="https://edenonearth.ai"
-                    title="Eden"
-                    front="eden"
-                    bgColor="#09090B"
-                    orientation="horizontal"
-                    description="healthcare software to 10x staff productivity"
-                    category="enterprise"
-                    delay={3.2}
-                  />
-                </CarouselItem>
-                <CarouselItem className="pr-0 sm:pr-6 basis-1/2 md:basis-1/3 lg:basis-1/4">
-                  <PortfolioCard
                     href="https://edugator.app"
                     title="Edugator"
                     front="edugator"
@@ -334,7 +322,7 @@ export default function HomePage() {
                     orientation="horizontal"
                     description="the future of computing education"
                     category="enterprise"
-                    delay={3.3}
+                    delay={3.2}
                   />
                 </CarouselItem>
               </CarouselContent>
