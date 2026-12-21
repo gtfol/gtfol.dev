@@ -1,0 +1,19 @@
+src/app/page.tsx
+  s_65bc347bea42b3::t_77e5295d9b9a1a 282-284,287,325
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "beabfe4352d78da8cb796e871be21f383c137fdf",
+  "prompts": {},
+  "sessions": {
+    "s_65bc347bea42b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de51034f-362c-43ca-ab50-8e7560c67c33",
+        "model": "unknown"
+      },
+      "human_author": "Allen Lin <allenlinsh@gmail.com>"
+    }
+  }
+}
